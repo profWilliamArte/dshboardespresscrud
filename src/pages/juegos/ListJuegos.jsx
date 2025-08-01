@@ -79,6 +79,22 @@ const ListJuegos = () => {
         getGeneros();
     }, []);
 
+    const openNew = () => {
+        setFormData({
+            nombre: '',
+            descripcion: '',
+            fechapublicacion: '',
+            precio: '',
+            valoracion: '',
+            idgenero: '',
+            idestatus: 1,
+            imagen: '',
+            imagenFile: null
+        });
+        setEditId(null);
+        setFormErrors({});
+        setVisibleForm(true);
+    };
     // 6. INTERFAZ DE TABLA
     const handleViewDetails = (juego) => {
         setSelectedItem(juego);
@@ -137,22 +153,7 @@ const ListJuegos = () => {
     const header = renderHeader();
 
     // 8. GESTIÓN DEL FORMULARIO
-    const openNew = () => {
-        setFormData({
-            nombre: '',
-            descripcion: '',
-            fechapublicacion: '',
-            precio: '',
-            valoracion: '',
-            idgenero: '',
-            idestatus: 1,
-            imagen: '',
-            imagenFile: null
-        });
-        setEditId(null);
-        setFormErrors({});
-        setVisibleForm(true);
-    };
+    
     const onInputChange = (e, field) => {
         const value = e.target.value;
         setFormData(prev => ({ ...prev, [field]: value }));
