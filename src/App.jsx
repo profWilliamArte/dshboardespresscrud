@@ -29,7 +29,7 @@ const App = () => {
           <Route
             path="*"
             element={
-              <ProtectedRoute>
+             
                 <div className="wrapper">
                   <div className="content-wrapper">
                     <Aside />
@@ -54,7 +54,7 @@ const App = () => {
                     </div>
                   </div>
                 </div>
-              </ProtectedRoute>
+             
             }
           />
 
